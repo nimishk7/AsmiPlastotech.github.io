@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-industrial-blue: #0B132B;
+  --color-industrial-grey: #1C2541;
+  --color-tech-cyan: #00D4FF;
+  --color-tech-neon: #3A86FF;
+  --color-polymer-white: #F5F7FA;
+  --color-graphite-black: #0A0A0A;
+  --font-sans: "Helvetica", "Arial", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-industrial-blue text-polymer-white font-sans antialiased overflow-x-hidden selection:bg-tech-cyan selection:text-industrial-blue;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  .glass-dark {
+    @apply bg-black/20 backdrop-blur-lg border border-white/5;
+  }
+}
+
+/* Lenis Recommended CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
